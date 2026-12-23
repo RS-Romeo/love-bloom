@@ -1,0 +1,1033 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090014">
+<title>LOVE BLOOM V3 - Surprise</title>
+
+<style>
+:root{
+  --pink:#ff65b5;
+  --purple:#b45cff;
+  --gold:#ffd98a;
+  --bg:#090014;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  color:#fff;
+  background:radial-gradient(ellipse at 50% 30%,#28103d 0%,#10051f 45%,#07000e 100%);
+  font-family:Georgia,serif;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+button,input,textarea{font:inherit}
+
+button{
+  border:0;
+  border-radius:30px;
+  padding:13px 20px;
+  color:white;
+  font-weight:bold;
+  background:linear-gradient(110deg,#ff319b,#a83dff);
+  box-shadow:0 5px 22px #ff319b55;
+  cursor:pointer;
+  transition:.2s;
+}
+
+button:active{transform:scale(.96)}
+button:disabled{opacity:.5}
+
+input,textarea{
+  display:block;
+  width:100%;
+  padding:14px;
+  margin:10px 0;
+  color:white;
+  background:#160c29;
+  border:1px solid #b45cff77;
+  border-radius:12px;
+  outline:none;
+}
+
+input:focus,textarea:focus{
+  border-color:#ff65b5;
+  box-shadow:0 0 12px #ff65b544;
+}
+
+input[type=file]{font-size:13px}
+
+textarea{
+  min-height:105px;
+  resize:vertical;
+}
+
+#particles{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:0;
+  pointer-events:none;
+}
+
+.app{
+  position:relative;
+  z-index:2;
+  width:min(94%,520px);
+  margin:auto;
+  padding:28px 10px 55px;
+}
+
+h1{
+  margin:5px 0;
+  font-size:clamp(25px,8vw,38px);
+  letter-spacing:3px;
+  color:#ff9bce;
+  text-shadow:0 0 15px #ff249a,0 0 35px #ff249a77;
+  overflow-wrap:anywhere;
+}
+
+.subtitle{
+  color:#d8bce8;
+  font-size:13px;
+  line-height:1.6;
+}
+
+.panel{
+  padding:19px;
+  margin:17px 0;
+  border:1px solid #ff85cb55;
+  border-radius:20px;
+  background:#ffffff0b;
+  backdrop-filter:blur(12px);
+  box-shadow:0 10px 30px #0004;
+}
+
+.panel h3{color:#ffacd9}
+
+.scene{
+  height:300px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  margin:5px 0;
+}
+
+.bouquet{
+  position:relative;
+  width:260px;
+  height:260px;
+}
+
+.flower{
+  position:absolute;
+  width:85px;
+  height:85px;
+  animation:flowerFloat 3s ease-in-out infinite;
+}
+
+.flower:nth-child(1){left:75px;top:5px}
+.flower:nth-child(2){left:10px;top:55px;animation-delay:.4s}
+.flower:nth-child(3){right:10px;top:55px;animation-delay:.8s}
+.flower:nth-child(4){left:45px;top:125px;animation-delay:1.2s}
+.flower:nth-child(5){right:45px;top:125px;animation-delay:1.6s}
+
+.petal{
+  position:absolute;
+  left:28px;
+  top:1px;
+  width:29px;
+  height:47px;
+  border-radius:50%;
+  transform-origin:15px 43px;
+  background:radial-gradient(circle at 40% 25%,#fff,#ff9bd0 35%,#e00078 75%,#650044);
+  box-shadow:0 0 13px #ff43a7;
+}
+
+.petal:nth-child(2){transform:rotate(60deg)}
+.petal:nth-child(3){transform:rotate(120deg)}
+.petal:nth-child(4){transform:rotate(180deg)}
+.petal:nth-child(5){transform:rotate(240deg)}
+.petal:nth-child(6){transform:rotate(300deg)}
+
+.flower-center{
+  position:absolute;
+  width:19px;
+  height:19px;
+  top:34px;
+  left:34px;
+  border-radius:50%;
+  background:radial-gradient(circle,#fff6ad,#ffbd36,#c56c00);
+  box-shadow:0 0 15px gold;
+}
+
+.heart{
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  z-index:2;
+  font-size:55px;
+  color:#ff236f;
+  text-shadow:0 0 15px #ff0055,0 0 35px #ff0055;
+  animation:heartbeat 1.1s infinite;
+}
+
+@keyframes heartbeat{
+  50%{transform:translate(-50%,-50%) scale(1.3)}
+}
+
+@keyframes flowerFloat{
+  50%{translate:0 -10px}
+}
+
+.butterfly{
+  position:fixed;
+  z-index:3;
+  left:-10%;
+  top:20%;
+  font-size:35px;
+  pointer-events:none;
+  filter:drop-shadow(0 0 12px #ff80ed);
+  animation:butterflyFly 14s linear infinite;
+}
+
+@keyframes butterflyFly{
+  0%{left:-10%;top:25%;transform:rotate(15deg)}
+  25%{left:30%;top:10%;transform:rotate(-15deg)}
+  50%{left:70%;top:32%;transform:rotate(15deg)}
+  75%{left:35%;top:65%;transform:rotate(-15deg)}
+  100%{left:110%;top:25%;transform:rotate(15deg)}
+}
+
+#personal{
+  color:#ffaddb;
+  font-size:22px;
+  margin:8px 0;
+  overflow-wrap:anywhere;
+}
+
+#message{
+  color:#ffe2f4;
+  font-size:18px;
+  line-height:1.7;
+  overflow-wrap:anywhere;
+  white-space:pre-wrap;
+  margin:12px 0;
+}
+
+.small-label{
+  text-align:left;
+  display:block;
+  color:#f5b9df;
+  font-size:13px;
+  margin-top:13px;
+}
+
+.action-buttons{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+  margin-top:15px;
+}
+
+.audio-box{
+  padding:12px;
+  border-radius:14px;
+  background:#ffffff0b;
+  margin-top:15px;
+}
+
+audio{
+  width:100%;
+  margin-top:10px;
+}
+
+#status,#musicStatus{
+  min-height:20px;
+  font-size:12px;
+  color:#ffb7dc;
+  overflow-wrap:anywhere;
+}
+
+.footer{
+  color:#aa91bb;
+  font-size:12px;
+  margin-top:30px;
+}
+
+#envelopeScreen{
+  position:fixed;
+  inset:0;
+  z-index:20;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:radial-gradient(circle,#351044,#090014 75%);
+}
+
+.envelope-card{
+  width:min(100%,390px);
+  padding:30px 20px;
+  border:1px solid #ff8aca77;
+  border-radius:23px;
+  background:#180b29;
+  box-shadow:0 0 40px #ff319b44;
+}
+
+.envelope{
+  font-size:100px;
+  animation:envelopeFloat 2s infinite ease-in-out;
+}
+
+@keyframes envelopeFloat{
+  50%{transform:translateY(-12px) rotate(3deg)}
+}
+
+#viewScreen{
+  display:none;
+  position:relative;
+  z-index:5;
+  min-height:100vh;
+}
+
+.view-content{
+  width:min(94%,520px);
+  margin:auto;
+  padding:25px 10px 55px;
+}
+
+.view-message{
+  padding:22px;
+  border:1px solid #ff82c855;
+  border-radius:20px;
+  background:#ffffff0d;
+  backdrop-filter:blur(10px);
+}
+
+.view-message h2{color:#ff9dce}
+
+.hidden{display:none!important}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+<div class="butterfly">🦋</div>
+
+<!-- CREATOR SCREEN -->
+
+<main class="app" id="creator">
+
+  <h1 id="creatorHeading">SURPRISE BY ROMEO</h1>
+  <p class="subtitle">A Little Surprise Made With Love ❤️</p>
+
+  <div class="scene">
+    <div class="bouquet">
+
+      <div class="flower">
+        <i class="petal"></i><i class="petal"></i>
+        <i class="petal"></i><i class="petal"></i>
+        <i class="petal"></i><i class="petal"></i>
+        <i class="flower-center"></i>
+      </div>
+
+      <div class="flower">
+        <i class="petal"></i><i class="petal"></i>
+        <i class="petal"></i><i class="petal"></i>
+        <i class="petal"></i><i class="petal"></i>
+        <i class="flower-center"></i>
+      </div>
+
+      <div class="flower">
+        <i class="petal"></i><i class="petal"></i>
+        <i class="petal"></i><i class="petal"></i>
+        <i class="petal"></i><i class="petal"></i>
+        <i class="flower-center"></i>
+      </div>
+
+      <div class="flower">
+        <i class="petal"></i><i class="petal"></i>
+        <i class="petal"></i><i class="petal"></i>
+        <i class="petal"></i><i class="petal"></i>
+        <i class="flower-center"></i>
+      </div>
+
+      <div class="flower">
+        <i class="petal"></i><i class="petal"></i>
+        <i class="petal"></i><i class="petal"></i>
+        <i class="petal"></i><i class="petal"></i>
+        <i class="flower-center"></i>
+      </div>
+
+      <div class="heart">♥</div>
+    </div>
+  </div>
+
+  <div id="personal">For Someone Special ❤️</div>
+  <div id="message">You make the world more beautiful! 🌹</div>
+
+  <!-- MESSAGE EDITOR -->
+
+  <section class="panel">
+    <h3>💌 Create Your Personal Surprise</h3>
+
+    <label class="small-label">Your Name (Surprise Sender)</label>
+    <input id="senderName" maxlength="45"
+      value="ROMEO" placeholder="Enter your name...">
+
+    <label class="small-label">Friend's Name</label>
+    <input id="friendName" maxlength="45"
+      placeholder="Enter friend's name...">
+
+    <label class="small-label">Your Special Message</label>
+    <textarea id="friendMessage" maxlength="500"
+      placeholder="Write your own lovely message..."></textarea>
+
+    <button onclick="updatePreview()">✨ Update Preview</button>
+  </section>
+
+  <!-- MUSIC EDITOR -->
+
+  <section class="panel">
+    <h3>🎵 Choose Your Favourite Music</h3>
+
+    <label class="small-label">Choose Song From Phone Gallery</label>
+    <input id="musicFile" type="file" accept="audio/*">
+
+    <p class="subtitle">
+      Gallery music is only available on your phone.
+      For your friend to hear it, use an online audio URL below.
+    </p>
+
+    <label class="small-label">Online Music URL (For Sharing)</label>
+    <input id="musicURL" type="url"
+      placeholder="Paste direct HTTPS MP3 / audio URL">
+
+    <div class="action-buttons">
+      <button onclick="loadOnlineMusic()">🌐 Load Online Music</button>
+      <button onclick="testMusic()">▶ Test Music</button>
+      <button onclick="removeMusic()">Remove Music</button>
+    </div>
+
+    <div class="audio-box">
+      <audio id="player" controls preload="none"></audio>
+      <p id="musicStatus" class="subtitle">
+        Select a song or add an online music URL.
+      </p>
+    </div>
+  </section>
+
+  <!-- PREVIEW AND SHARE -->
+
+  <section class="panel">
+    <h3>🎁 Your Surprise Is Ready</h3>
+
+    <p class="subtitle">
+      Preview your surprise and send it to your special friend.
+    </p>
+
+    <div class="action-buttons">
+      <button onclick="previewSurprise()">👀 Preview Surprise</button>
+      <button onclick="shareSurprise()">💖 Share Surprise</button>
+      <button onclick="copySurpriseLink()">🔗 Copy Link</button>
+    </div>
+
+    <p id="status"></p>
+  </section>
+
+  <div class="footer">
+    Made with love, flowers and magic. ❤️
+  </div>
+
+</main>
+
+<!-- RECEIVER ENVELOPE -->
+
+<div id="envelopeScreen">
+  <div class="envelope-card">
+    <div class="envelope">💌</div>
+
+    <h2 style="color:#ff9bce">You Have a Surprise!</h2>
+
+    <p class="subtitle" id="envelopeName">
+      Someone has made something special for you.
+    </p>
+
+    <p style="color:#ffb4df">
+      A little gift, made with love. 🌹
+    </p>
+
+    <button onclick="openReceivedSurprise()">
+      Open Your Surprise ❤️
+    </button>
+  </div>
+</div>
+
+<!-- RECEIVER VIEW -->
+
+<section id="viewScreen">
+  <div class="view-content">
+
+    <h1 id="receivedHeading">SURPRISE BY ROMEO</h1>
+
+    <p class="subtitle">A Little Surprise Made With Love ❤️</p>
+
+    <div class="scene">
+      <div class="bouquet">
+
+        <div class="flower">
+          <i class="petal"></i><i class="petal"></i>
+          <i class="petal"></i><i class="petal"></i>
+          <i class="petal"></i><i class="petal"></i>
+          <i class="flower-center"></i>
+        </div>
+
+        <div class="flower">
+          <i class="petal"></i><i class="petal"></i>
+          <i class="petal"></i><i class="petal"></i>
+          <i class="petal"></i><i class="petal"></i>
+          <i class="flower-center"></i>
+        </div>
+
+        <div class="flower">
+          <i class="petal"></i><i class="petal"></i>
+          <i class="petal"></i><i class="petal"></i>
+          <i class="petal"></i><i class="petal"></i>
+          <i class="flower-center"></i>
+        </div>
+
+        <div class="flower">
+          <i class="petal"></i><i class="petal"></i>
+          <i class="petal"></i><i class="petal"></i>
+          <i class="petal"></i><i class="petal"></i>
+          <i class="flower-center"></i>
+        </div>
+
+        <div class="flower">
+          <i class="petal"></i><i class="petal"></i>
+          <i class="petal"></i><i class="petal"></i>
+          <i class="petal"></i><i class="petal"></i>
+          <i class="flower-center"></i>
+        </div>
+
+        <div class="heart">♥</div>
+      </div>
+    </div>
+
+    <div class="view-message">
+      <h2 id="receivedName">For You ❤️</h2>
+
+      <div id="receivedMessage">
+        You are truly special!
+      </div>
+
+      <div class="audio-box" id="receivedAudioBox">
+        <h3>🎵 A Song For You</h3>
+        <audio id="receivedPlayer" controls preload="none"></audio>
+        <p class="subtitle" id="receivedMusicStatus">
+          Your special song is ready.
+        </p>
+      </div>
+
+      <h2>🌹 🦋 💖</h2>
+
+      <p class="subtitle">
+        Never stop smiling. You are special! ❤️
+      </p>
+    </div>
+
+    <div class="footer">
+      This surprise was created especially for you.
+    </div>
+  </div>
+</section>
+
+<script>
+
+// ===================================
+// 1. PARTICLE ANIMATION
+// ===================================
+
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+
+let particles=[];
+let petals=[];
+
+function resizeCanvas(){
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  canvas.width=innerWidth*dpr;
+  canvas.height=innerHeight*dpr;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+
+window.addEventListener("resize",resizeCanvas);
+resizeCanvas();
+
+for(let i=0;i<90;i++){
+  particles.push({
+    x:Math.random()*innerWidth,
+    y:Math.random()*innerHeight,
+    r:Math.random()*2+0.5,
+    speed:Math.random()*0.6+0.2,
+    alpha:Math.random()
+  });
+}
+
+function createPetal(){
+  petals.push({
+    x:Math.random()*innerWidth,
+    y:-20,
+    size:Math.random()*9+5,
+    speed:Math.random()*1.5+0.6,
+    rotation:Math.random()*6,
+    drift:Math.random()*1.5-0.75
+  });
+}
+
+function animate(){
+  ctx.clearRect(0,0,innerWidth,innerHeight);
+
+  particles.forEach(p=>{
+    p.y-=p.speed;
+    p.x+=Math.sin(p.y*.01)*.3;
+
+    if(p.y<0){
+      p.y=innerHeight;
+      p.x=Math.random()*innerWidth;
+    }
+
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(255,150,220,${p.alpha})`;
+    ctx.shadowBlur=12;
+    ctx.shadowColor="#ff42ba";
+    ctx.fill();
+  });
+
+  if(Math.random()<.08)createPetal();
+
+  petals.forEach((p,i)=>{
+    p.y+=p.speed;
+    p.x+=p.drift;
+    p.rotation+=.02;
+
+    ctx.save();
+    ctx.translate(p.x,p.y);
+    ctx.rotate(p.rotation);
+    ctx.fillStyle="#ff70b5";
+    ctx.globalAlpha=.7;
+    ctx.beginPath();
+    ctx.ellipse(0,0,p.size*.5,p.size,0,0,Math.PI*2);
+    ctx.fill();
+    ctx.restore();
+
+    if(p.y>innerHeight+30)petals.splice(i,1);
+  });
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+
+
+// ===================================
+// 2. PERSONAL MESSAGE AND SENDER
+// ===================================
+
+const senderInput=document.getElementById("senderName");
+const friendInput=document.getElementById("friendName");
+const messageInput=document.getElementById("friendMessage");
+
+function getFormData(){
+  return {
+    sender:senderInput.value.trim(),
+    name:friendInput.value.trim(),
+    message:messageInput.value.trim()
+  };
+}
+
+function updatePreview(){
+  const data=getFormData();
+
+  document.getElementById("creatorHeading").textContent=
+    "SURPRISE BY "+(data.sender||"SOMEONE SPECIAL");
+
+  document.getElementById("personal").textContent=
+    data.name?"For You, "+data.name+" ❤️":"For Someone Special ❤️";
+
+  document.getElementById("message").textContent=
+    data.message||"You make the world more beautiful! 🌹";
+}
+
+senderInput.addEventListener("input",updatePreview);
+updatePreview();
+
+
+// ===================================
+// 3. MUSIC SELECTION
+// ===================================
+
+const player=document.getElementById("player");
+const musicFile=document.getElementById("musicFile");
+const musicURL=document.getElementById("musicURL");
+
+let localMusicObject=null;
+let musicType="none";
+
+musicFile.addEventListener("change",function(){
+  const file=this.files[0];
+  if(!file)return;
+
+  if(!file.type.startsWith("audio/")){
+    alert("Please select an audio file.");
+    return;
+  }
+
+  if(localMusicObject){
+    URL.revokeObjectURL(localMusicObject);
+  }
+
+  localMusicObject=URL.createObjectURL(file);
+  musicType="local";
+
+  player.src=localMusicObject;
+  player.load();
+
+  document.getElementById("musicStatus").textContent=
+    "Selected: "+file.name+". This file cannot be shared through the link. Add an online URL to share it.";
+});
+
+function loadOnlineMusic(){
+  const url=musicURL.value.trim();
+
+  if(!url){
+    alert("Please enter an online audio URL.");
+    return;
+  }
+
+  try{
+    const parsed=new URL(url);
+
+    if(parsed.protocol!=="https:" && parsed.protocol!=="http:"){
+      throw new Error("Invalid URL");
+    }
+
+    if(localMusicObject){
+      URL.revokeObjectURL(localMusicObject);
+      localMusicObject=null;
+    }
+
+    musicType="online";
+    player.src=parsed.href;
+    player.load();
+
+    document.getElementById("musicStatus").textContent=
+      "Online music added. Test it before sharing.";
+  }catch(e){
+    alert("Please enter a valid HTTP or HTTPS audio URL.");
+  }
+}
+
+async function testMusic(){
+  if(!player.src){
+    alert("Please select or load a song first.");
+    return;
+  }
+
+  try{
+    await player.play();
+    document.getElementById("musicStatus").textContent=
+      "Music is playing. ❤️";
+  }catch(e){
+    document.getElementById("musicStatus").textContent=
+      "Could not play this audio. Check the audio URL or file.";
+  }
+}
+
+function removeMusic(){
+  player.pause();
+  player.removeAttribute("src");
+  player.load();
+
+  if(localMusicObject){
+    URL.revokeObjectURL(localMusicObject);
+    localMusicObject=null;
+  }
+
+  musicType="none";
+  musicFile.value="";
+  musicURL.value="";
+
+  document.getElementById("musicStatus").textContent=
+    "Music removed.";
+}
+
+
+// ===================================
+// 4. BUILD PERSONAL SURPRISE LINK
+// ===================================
+
+function buildSurpriseLink(){
+  const data=getFormData();
+
+  if(!data.sender){
+    alert("Please enter your name.");
+    return null;
+  }
+
+  if(!data.name){
+    alert("Please enter your friend's name.");
+    return null;
+  }
+
+  if(!data.message){
+    alert("Please write a personal message.");
+    return null;
+  }
+
+  let onlineMusic="";
+
+  if(musicURL.value.trim()){
+    try{
+      const parsed=new URL(musicURL.value.trim());
+
+      if(parsed.protocol!=="https:" && parsed.protocol!=="http:"){
+        throw new Error("Invalid");
+      }
+
+      onlineMusic=parsed.href;
+    }catch(e){
+      alert("Please enter a valid online music URL.");
+      return null;
+    }
+  }
+
+  if(musicType==="local" && !onlineMusic){
+    alert("Your Gallery song cannot be shared. Please add an online music URL so your friend can hear it.");
+    return null;
+  }
+
+  const surpriseData={
+    version:4,
+    sender:data.sender,
+    name:data.name,
+    message:data.message,
+    music:onlineMusic
+  };
+
+  const encoded=encodeURIComponent(
+    btoa(unescape(encodeURIComponent(JSON.stringify(surpriseData))))
+  );
+
+  const baseURL=location.href.split("#")[0];
+
+  return baseURL+"#surprise="+encoded;
+}
+
+
+// ===================================
+// 5. SHARE SURPRISE
+// ===================================
+
+async function shareSurprise(){
+  const link=buildSurpriseLink();
+  if(!link)return;
+
+  const shareData={
+    title:"A Special Surprise ❤️",
+    text:"Someone has created a magical surprise just for you! 🌹",
+    url:link
+  };
+
+  try{
+    if(navigator.share){
+      await navigator.share(shareData);
+
+      document.getElementById("status").textContent=
+        "Share window opened. Choose Instagram or WhatsApp.";
+    }else{
+      await navigator.clipboard.writeText(link);
+
+      document.getElementById("status").textContent=
+        "Surprise link copied! Send it to your friend.";
+    }
+  }catch(e){
+    if(e.name!=="AbortError"){
+      try{
+        await navigator.clipboard.writeText(link);
+        document.getElementById("status").textContent=
+          "Link copied. You can now send it.";
+      }catch(err){
+        prompt("Copy your surprise link:",link);
+      }
+    }
+  }
+}
+
+
+// ===================================
+// 6. COPY LINK
+// ===================================
+
+async function copySurpriseLink(){
+  const link=buildSurpriseLink();
+  if(!link)return;
+
+  try{
+    await navigator.clipboard.writeText(link);
+
+    document.getElementById("status").textContent=
+      "Your personal surprise link is copied! ❤️";
+  }catch(e){
+    prompt("Copy your surprise link:",link);
+  }
+}
+
+
+// ===================================
+// 7. PREVIEW SURPRISE
+// ===================================
+
+function previewSurprise(){
+  const link=buildSurpriseLink();
+  if(!link)return;
+
+  window.open(link,"_blank");
+}
+
+
+// ===================================
+// 8. READ RECEIVED SURPRISE
+// ===================================
+
+function readReceivedData(){
+  if(!location.hash.startsWith("#surprise=")){
+    return null;
+  }
+
+  try{
+    const encoded=location.hash.substring("#surprise=".length);
+    const decoded=decodeURIComponent(encoded);
+
+    const json=decodeURIComponent(
+      escape(atob(decoded))
+    );
+
+    const data=JSON.parse(json);
+
+    if(
+      data.version!==4 ||
+      typeof data.sender!=="string" ||
+      typeof data.name!=="string" ||
+      typeof data.message!=="string" ||
+      data.sender.length>45 ||
+      data.name.length>45 ||
+      data.message.length>500
+    ){
+      throw new Error("Invalid surprise");
+    }
+
+    if(data.music){
+      const url=new URL(data.music);
+
+      if(url.protocol!=="https:" && url.protocol!=="http:"){
+        throw new Error("Invalid music URL");
+      }
+    }
+
+    return data;
+  }catch(e){
+    alert("This surprise link is invalid or damaged.");
+    return null;
+  }
+}
+
+
+// ===================================
+// 9. RECEIVER MODE
+// ===================================
+
+const receivedData=readReceivedData();
+
+if(receivedData){
+  document.getElementById("creator").classList.add("hidden");
+
+  document.getElementById("envelopeScreen").style.display="flex";
+
+  document.getElementById("envelopeName").textContent=
+    receivedData.sender+" has sent you a special surprise. ❤️";
+
+  document.getElementById("receivedHeading").textContent=
+    "SURPRISE BY "+receivedData.sender;
+
+  document.getElementById("receivedName").textContent=
+    "For You, "+receivedData.name+" ❤️";
+
+  document.getElementById("receivedMessage").textContent=
+    receivedData.message;
+
+  const receivedPlayer=document.getElementById("receivedPlayer");
+
+  if(receivedData.music){
+    receivedPlayer.src=receivedData.music;
+    receivedPlayer.load();
+    document.getElementById("receivedMusicStatus").textContent=
+      "Your special song is ready. ❤️";
+  }else{
+    document.getElementById("receivedAudioBox").classList.add("hidden");
+  }
+}
+
+
+// ===================================
+// 10. OPEN SURPRISE + PLAY MUSIC
+// ===================================
+
+async function openReceivedSurprise(){
+  document.getElementById("envelopeScreen").style.display="none";
+  document.getElementById("viewScreen").style.display="block";
+
+  window.scrollTo(0,0);
+
+  if(!receivedData || !receivedData.music){
+    return;
+  }
+
+  const receivedPlayer=document.getElementById("receivedPlayer");
+
+  // Start playback directly from the button click.
+  try{
+    receivedPlayer.muted=false;
+    receivedPlayer.volume=1;
+
+    const playPromise=receivedPlayer.play();
+
+    if(playPromise!==undefined){
+      await playPromise;
+    }
+
+    document.getElementById("receivedMusicStatus").textContent=
+      "Playing your special song. ❤️🎵";
+
+  }catch(e){
+    document.getElementById("receivedMusicStatus").textContent=
+      "Tap the Play button below to listen to your song. 🎵";
+  }
+}
+
+</script>
+</body>
+</html>
